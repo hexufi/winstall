@@ -1,4 +1,8 @@
 windows.iso
 winstall.iso
 win11/*
-addons/custom
+config/custom
+input/*
+output/*
+woeusb-venv
+dev

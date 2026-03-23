@@ -1,4 +1,9 @@
 #!/bin/bash
+if [[ $EUID -ne 0 ]]; then
+   echo "build.sh script must be run as root!" 
+   exit 1
+fi
+
 
 iso="windows.iso"
 config="addons/autounattend.xml"
@@ -7,7 +12,7 @@ output="winstall.iso"
 OPTIONS="c:i:o:h"
 LONGOPTS="config:,iso:,output:,help"
 
-use_custom_config=false
+use_custom_config=true
 PARSED=$(getopt --options=$OPTIONS --longoptions=$LONGOPTS --name "$0" -- "$@")
 
 if [[ $? -ne 0 ]]; then

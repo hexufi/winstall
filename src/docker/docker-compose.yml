@@ -1,0 +1,19 @@
+services:
+    winstall:
+        build:
+          context: ..
+          dockerfile: docker/Dockerfile
+          network: host
+        container_name: winstall
+        image: winstall:latest
+        privileged: true
+        working_dir: /installer
+        environment:
+          PARAMS: '--config=${WINSTALL_CONFIG} --iso=${WINSTALL_ISO} --output=${WINSTALL_OUTPUT}'
+        volumes:
+            - ../../input:/installer/input
+            - ../../output:/installer/output
+            - ../../config/:/installer/config
+            - ${WINSTALL_ISO_DIR}:/installer/input
+            - ${WINSTALL_CONFIG_DIR}:/installer/config
+            - ${WINSTALL_OUTPUT_DIR}:/installer/output
